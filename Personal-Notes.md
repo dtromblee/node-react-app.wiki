@@ -1,0 +1,149 @@
+Really cool way to turn code todos into github issuesWhen using require, module.exports can be an object of properties or just a single property
+
+* Good programming pattern is to declare a single class and just export that
+
+```javascript
+// Thing.jsclass Thing {}
+module.exports = Thing;
+// App.js
+const Thing = require('./Thing.js');
+let stuff = new Thing();
+```
+
+Callback handling queue callback execution until the all other synchronous occur
+
+* simplest example
+		* all statements will run in apps js
+		* any callbacks are queued
+		* all statement are run; each callback pulled into execution
+		* complete all callback statement and repeat for all remaining callbacks
+* waiting to see how this works with non-blocking
+
+Non ES6 'Class' construction
+
+```javascript
+// Initialize Object, includes 'constructor'
+let Car = function(make, model, year) {  
+  this.make = make,  
+  this.model = model,  
+  this.year = year;  
+  this.durability = 100;
+}
+// Create 'Static Methods' by creating function property directly against the object
+Car.evaluate = function(car) {
+  // Do some nifty evaluation and return
+  return `Nice ${car.year} ${car.make} ${car.model}!`;
+}
+// Create Instance Methods by extending the object's prototype
+Car.prototype.doWheelie = function() {
+  this.durability -= 2;
+  return 'Weeeeeeee!';
+}
+```
+
+NPM  Installation Tips
+
+* When installing new modules, it's preferred to add the `--save` or `--save-dev` flags
+* These will add the module as dependencies for the project, so that the node_modules folders can be excluded from being saved in the project source  control
+
+	* `--save` will add config to ensure module is always installed
+	* `--save-dev` will add config to only install module for development purposes (testing tools etc)
+* Additionally, for production facing projects it's a good idea to include the module version number, as 'latest' will inevitably lead to module apis changing and causing all sorts of unexpected chaos
+
+	* instead, just upgrade as needed, making sure to read up on any required refactors
+
+Effective Commandline Support for Node App
+
+* yargs is a super easy to use module to process commandline arguments
+* see the below example of how to set up and use
+
+```javascript
+const yargs = require('yargs');
+const titleOptions = {
+  describe: 'Title of note',
+  demand: true,
+  alias: 't'};
+  
+const bodyOptions = {
+  describe: 'Body of note',
+  demand: true,
+  alias: 'b'
+};
+
+const argv = yargs
+  .command('add', 'Add a new note', 
+    {
+      title: titleOptions,
+      body: bodyOptions
+    }
+  )
+  .help()
+  .argv;
+
+var command = argv._[0];
+
+if (command === 'add') {
+  var note = notes.addNote(argv.title, argv.body);
+
+  if (note) {
+    console.log('Note created');
+    notes.logNote(note);
+  } else {
+  console.log('Note title taken');
+}
+
+// Use: `node app.js add -t="A title" --body="Some Body (to love)"`
+```
+
+Express.js
+
+Super simple js server framework
+
+Important Notes
+
+* needs additional npm library body-parser in order to automatically parse JSON objects in the request.body property
+
+```javascript
+const express = require('express');
+const bodyParser = require('body-parser');
+
+const UserService = require('./classes/user-service');
+
+var app = express();
+var port = 3000;
+
+var userService = new UserService();
+
+// Register middleware
+app.use(express.static(__dirname + '/public'));
+app.use(bodyParser.json()); // Enable JSON body support
+
+app.get('/users', (req, res) => {
+  res.send(JSON.stringify(userService.getUsers(), null, 3));
+});
+```
+
+* Routes/endpoints can be directly defined against the express app, or delegated to a router instance, which is super useful for abstracting out RESTful endpoints
+
+```javascript
+// router.js
+const express = require('express');
+let router = express.Router();
+
+router.get('/', (req, res) => {
+  res.send('No user for you!'));
+});
+
+module.exports = router;
+
+// server.js
+
+const express = require('express');
+const userRouter = require('./userRouter');
+
+let app = express();
+app.use('/user', userRouter);
+```
+
+* cookies also need a third party npm package cookie-parser
+
