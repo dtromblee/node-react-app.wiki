@@ -1,1 +1,1 @@
-Welcome to the node-react-app wiki!
+[Personal Notes](https://github.com/dtromblee/node-react-app/wiki/Personal-Notes)
