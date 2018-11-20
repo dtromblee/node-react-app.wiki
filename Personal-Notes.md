@@ -1,4 +1,11 @@
-Really cool way to turn code todos into github issuesWhen using require, module.exports can be an object of properties or just a single property
+Really cool way to turn code todos into github issues.
+
+In order to run node debugging in Chrome dev tools (because they share the V8 engine)
+```
+node --inspect-brk <file-name>
+```
+
+When using require, module.exports can be an object of properties or just a single property
 
 * Good programming pattern is to declare a single class and just export that
 
