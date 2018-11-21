@@ -154,3 +154,12 @@ app.use('/user', userRouter);
 
 * cookies also need a third party npm package cookie-parser
 
+Testing with Mocha
+* install mocha globally and/or as a devDependency
+* configure npm package.json build config
+    * specify where to look for files using glob syntax
+```json
+{
+  "test": "mocha **/*.test.js"
+}
+```
