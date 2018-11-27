@@ -163,3 +163,13 @@ Testing with Mocha
   "test": "mocha **/*.test.js"
 }
 ```
+
+MongoDB
+
+Start mongo server from cmd prompt on windows (git bash wont work)
+
+Location of exe
+
+```
+C:\Program Files\MongoDB\Server\4.0\bin
+```
