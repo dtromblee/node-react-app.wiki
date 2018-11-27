@@ -173,3 +173,17 @@ Location of exe
 ```
 C:\Program Files\MongoDB\Server\4.0\bin
 ```
+
+RoboMongo (or Robo 3T) is GUI tool for MongoDb, essentially works like most other DB GUI tools
+
+Mongo Lingo
+
+Data Structure
+* Database -> Collection -> Document
+    * Collection is roughly equivalent to a table in relational db
+    * Document is roughly equivalent to a row
+
+Mongoose
+* data wrapper and util library for mongo
+
+When defining a model, the name will be expected to be the singular version of the (by default plural) Collection name in the db
