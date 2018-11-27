@@ -168,10 +168,15 @@ MongoDB
 
 Start mongo server from cmd prompt on windows (git bash wont work)
 
-Location of exe
-
 ```
+// Default Directory
 C:\Program Files\MongoDB\Server\4.0\bin
+
+// Executable to start mongo instance
+C:\Program Files\MongoDB\Server\4.0\bin\mongod.exe
+
+// Executable to run interpreted commands
+C:\Program Files\MongoDB\Server\4.0\bin\mongo.exe
 ```
 
 RoboMongo (or Robo 3T) is GUI tool for MongoDb, essentially works like most other DB GUI tools
