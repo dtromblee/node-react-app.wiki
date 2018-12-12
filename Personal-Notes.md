@@ -70,7 +70,7 @@ const titleOptions = {
   describe: 'Title of note',
   demand: true,
   alias: 't'};
-  
+
 const bodyOptions = {
   describe: 'Body of note',
   demand: true,
@@ -78,7 +78,7 @@ const bodyOptions = {
 };
 
 const argv = yargs
-  .command('add', 'Add a new note', 
+  .command('add', 'Add a new note',
     {
       title: titleOptions,
       body: bodyOptions
@@ -192,3 +192,21 @@ Mongoose
 * data wrapper and util library for mongo
 
 When defining a model, the name will be expected to be the singular version of the (by default plural) Collection name in the db
+
+Basic CRUD Endpoint handling
+```javascript
+router.get('/', (req, res) => {
+  Todo.find({})
+    .then((results) => {
+			// Query Success Case -> 200
+      res.send({results});
+    }, (err) => {
+			// Query Bad Return Case -> 404
+      res.status(404).send(err);
+    })
+    .catch((err) =>  {
+			// Any Other Errors -> 400
+      res.status(400).send(err);
+    });
+});
+```
