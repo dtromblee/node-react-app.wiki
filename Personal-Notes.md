@@ -175,6 +175,9 @@ C:\Program Files\MongoDB\Server\4.0\bin
 // Executable to start mongo instance
 C:\Program Files\MongoDB\Server\4.0\bin\mongod.exe
 
+// Full Run Commandline
+"C:\Program Files\MongoDB\Server\4.0\bin\mongod.exe" --dbpath=C:\Users\dtrom\mongo-data\
+
 // Executable to run interpreted commands
 C:\Program Files\MongoDB\Server\4.0\bin\mongo.exe
 ```
@@ -208,5 +211,46 @@ router.get('/', (req, res) => {
 			// Any Other Errors -> 400
       res.status(400).send(err);
     });
+}	);
+```
+
+**Important Random Mongo Issues**
+
+* Make sure to set the localhost connection string to `127.0.0.1` instead of just `localhost`
+* When creating a collection with index constraints (particulary `unique`), make sure to call `.ensureIndexes()` on the instantiated model variable
+
+### Notes on Native JS Promises
+
+Basic `Promise Syntax`
+
+```javascript
+let p = new Promise((resolve, reject) => {
+	if (/* some conditions are met */ true) {
+		resolve(/* some value or empty */'success');
+	} else {
+		reject(/* some value or empty */'failure');
+	}
+});
+```
+
+If a promise is return (either by being explicitly declared and return or as an expected returnable from a library/framwork), `then` can be called and/or changed on the Promise
+
+```javascript
+// Assuming above promise definition
+p.then((successData) => {
+	// Either return a value or an explicit promise resolve called
+	return successData || Promise.resolve(successData);
+
+	// Or reject by either throw-ing an Error or calling promise reject directly
+	throw new Error('See you in the next then\'s reject callback!');
+	return Promise.reject('See you in the next then\'s reject callback!');
+}, (errorOrFailData) => {
+
+})
+// Chained then acting on the result of the previous then
+.then((successData) => {
+	// Do something on success state
+}, (errorOrFailData) => {
+	// Do something on fail state
 });
 ```
